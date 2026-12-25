@@ -1,0 +1,25 @@
+[build-system]
+requires = ["maturin>=1.9.4,<2"]
+build-backend = "maturin"
+
+[project]
+name = "pdf-rs"
+description = "Faster, bit-exact drop-in replacements for pdfminer.six and pdfplumber"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "THIRD-PARTY-NOTICES.md"]
+readme = "README.md"
+dynamic = ["version"]
+dependencies = ["pdfminer.six==20260107"]
+
+[project.optional-dependencies]
+plumber = ["pdfplumber==0.11.11"]
+markitdown = ["markitdown[pdf]==0.1.10", "pdfplumber==0.11.11"]
+
+[tool.maturin]
+manifest-path = "crates/pdf-py/Cargo.toml"
+module-name = "pdf_rs._native"
+python-source = "python"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

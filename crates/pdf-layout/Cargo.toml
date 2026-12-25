@@ -1,0 +1,9 @@
+[package]
+name = "pdf-layout"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+pdf-core = { version = "0.1.0", path = "../pdf-core" }
+rustc-hash = "2.1.5"
+smallvec = "1.16.7"

@@ -1,0 +1,15 @@
+[package]
+name = "pdf-py"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+pdf-core = { version = "0.1.0", path = "../pdf-core" }
+pdf-layout = { version = "0.1.0", path = "../pdf-layout" }
+pdf-plumber = { version = "0.1.0", path = "../pdf-plumber" }
+pyo3 = { version = "0.30.1", features = ["abi3-py310"] }
+rustc-hash = "2.1.5"
