@@ -6,10 +6,10 @@ and [pdfplumber](https://github.com/jsvine/pdfplumber), written in Rust, with an
 
 Same API, same output, 21 to 154 times less CPU time.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/speedup-dark.svg">
-  <img alt="Bar chart of the speedup over the original library for seven calls; the values are in the Benchmarks table" src="docs/images/speedup-light.svg">
-</picture>
+<p align="center">
+  <img src="docs/images/speedup.svg" width="720"
+       alt="Bar chart of CPU time for the original libraries and pdf-rs; the values are in the Benchmarks table">
+</p>
 
 ## Install
 

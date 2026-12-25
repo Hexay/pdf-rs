@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 438" width="720" height="438" role="img" aria-label="CPU time of the original libraries and pdf-rs">
+<style>.title{font:600 15px system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif}.call{font:600 13px system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif}.note{font:13px system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif}.time{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.fast{font:600 13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.title{fill:#0b0b0b}.call{fill:#0b0b0b}.fast{fill:#0b0b0b}.note{fill:#52514e}.time{fill:#52514e}.ours{fill:#2a78d6}.original{fill:#898781}.axis{fill:#c3c2b7}@media (prefers-color-scheme:dark){.title{fill:#f0efec}.call{fill:#f0efec}.fast{fill:#f0efec}.note{fill:#c3c2b7}.time{fill:#c3c2b7}.ours{fill:#3987e5}.original{fill:#6e6d68}.axis{fill:#383835}}</style>
+<text class="title" x="0.0" y="20">Same calls, same output, less time</text>
+<text class="note" x="0.0" y="40">CPU time for seven real documents. Lower is better.</text>
+<rect class="original" y="56" width="12" height="12" rx="2"/>
+<text class="note" x="18.0" y="67">original library</text>
+<rect class="ours" x="130" y="56" width="12" height="12" rx="2"/>
+<text class="note" x="148.0" y="67">pdf-rs</text>
+<rect class="axis" x="127" y="84" width="1" height="343"/>
+<text class="call" x="0.0" y="101">extract_text</text>
+<text class="note" x="0.0" y="119">pdfminer.six</text>
+<path class="original" d="M128 88h319.3a4.0 4.0 0 0 1 4.0 4.0v8.0a4.0 4.0 0 0 1 -4.0 4.0h-319.3z"/>
+<text class="time" x="459.3" y="100.5">71.5 s</text>
+<path class="ours" d="M128 107h1.0a1.0 1.0 0 0 1 1.0 1.0v13.9a1.0 1.0 0 0 1 -1.0 1.0h-1.0z"/>
+<text class="fast" x="138.1" y="119.5">0.46 s (154x faster)</text>
+<text class="call" x="0.0" y="151">extract_pages</text>
+<text class="note" x="0.0" y="169">pdfminer.six</text>
+<path class="original" d="M128 138h320.7a4.0 4.0 0 0 1 4.0 4.0v8.0a4.0 4.0 0 0 1 -4.0 4.0h-320.7z"/>
+<text class="time" x="460.7" y="150.5">71.8 s</text>
+<path class="ours" d="M128 157h11.1a4.0 4.0 0 0 1 4.0 4.0v8.0a4.0 4.0 0 0 1 -4.0 4.0h-11.1z"/>
+<text class="fast" x="151.1" y="169.5">3.35 s (21x faster)</text>
+<text class="call" x="0.0" y="201">XML export</text>
+<text class="note" x="0.0" y="219">pdfminer.six</text>
+<path class="original" d="M128 188h277.7a4.0 4.0 0 0 1 4.0 4.0v8.0a4.0 4.0 0 0 1 -4.0 4.0h-277.7z"/>
+<text class="time" x="417.7" y="200.5">62.3 s</text>
+<path class="ours" d="M128 207h4.5a4.0 4.0 0 0 1 4.0 4.0v8.0a4.0 4.0 0 0 1 -4.0 4.0h-4.5z"/>
+<text class="fast" x="144.5" y="219.5">1.87 s (33x faster)</text>
+<text class="call" x="0.0" y="251">extract_text</text>
+<text class="note" x="0.0" y="269">pdfplumber</text>
+<path class="original" d="M128 238h469.9a4.0 4.0 0 0 1 4.0 4.0v8.0a4.0 4.0 0 0 1 -4.0 4.0h-469.9z"/>
+<text class="time" x="609.9" y="250.5">104.8 s</text>
+<path class="ours" d="M128 257h1.8a1.8 1.8 0 0 1 1.8 1.8v12.4a1.8 1.8 0 0 1 -1.8 1.8h-1.8z"/>
+<text class="fast" x="139.6" y="269.5">0.79 s (132x faster)</text>
+<text class="call" x="0.0" y="301">extract_words</text>
+<text class="note" x="0.0" y="319">pdfplumber</text>
+<path class="original" d="M128 288h459.9a4.0 4.0 0 0 1 4.0 4.0v8.0a4.0 4.0 0 0 1 -4.0 4.0h-459.9z"/>
+<text class="time" x="599.9" y="300.5">102.6 s</text>
+<path class="ours" d="M128 307h2.2a2.2 2.2 0 0 1 2.2 2.2v11.6a2.2 2.2 0 0 1 -2.2 2.2h-2.2z"/>
+<text class="fast" x="140.4" y="319.5">0.98 s (104x faster)</text>
+<text class="call" x="0.0" y="351">extract_tables</text>
+<text class="note" x="0.0" y="369">pdfplumber</text>
+<path class="original" d="M128 338h477.1a4.0 4.0 0 0 1 4.0 4.0v8.0a4.0 4.0 0 0 1 -4.0 4.0h-477.1z"/>
+<text class="time" x="617.1" y="350.5">106.4 s</text>
+<path class="ours" d="M128 357h1.7a1.7 1.7 0 0 1 1.7 1.7v12.6a1.7 1.7 0 0 1 -1.7 1.7h-1.7z"/>
+<text class="fast" x="139.4" y="369.5">0.75 s (142x faster)</text>
+<text class="call" x="0.0" y="401">convert</text>
+<text class="note" x="0.0" y="419">markitdown</text>
+<path class="original" d="M128 388h516.0a4.0 4.0 0 0 1 4.0 4.0v8.0a4.0 4.0 0 0 1 -4.0 4.0h-516.0z"/>
+<text class="time" x="656.0" y="400.5">115.0 s</text>
+<path class="ours" d="M128 407h2.8a2.8 2.8 0 0 1 2.8 2.8v10.3a2.8 2.8 0 0 1 -2.8 2.8h-2.8z"/>
+<text class="fast" x="141.7" y="419.5">1.25 s (92x faster)</text>
+</svg>
