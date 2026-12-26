@@ -15,8 +15,8 @@ from pdfminer.layout import LTFigure, LTImage
 from pdfminer.pdftypes import PDFObjectNotFound, PDFObjRef
 from samples import FOUR_PAGES, RAISES_ON_THIRD
 
-from pdf_rs import _native
-from pdf_rs import pdfminer as ours
+from pdfminer_rs import _native
+from pdfminer_rs import pdfminer as ours
 
 PASSWORDS = ("", "foo", "baz", "password")
 

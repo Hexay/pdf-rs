@@ -1,8 +1,8 @@
-"""Run the test suites of pdfminer.six and pdfplumber on pdf_rs, next to a run on the original.
+"""Run the test suites of pdfminer.six and pdfplumber on pdfminer_rs, next to a run on the original.
 
-Usage: python -P upstream_suites.py [--impl pdf_rs|original] [--suite NAME ...]
+Usage: python -P upstream_suites.py [--impl pdfminer_rs|original] [--suite NAME ...]
                                     [--upstream DIR] [--python-path DIR] [-- pytest arguments]
-A test counts against pdf_rs only if it passes on the original. Exit status 1 if there is one.
+A test counts against pdfminer_rs only if it passes on the original. Exit status 1 if there is one.
 """
 
 import argparse
@@ -59,7 +59,7 @@ def describe(outcomes: dict[str, str]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--impl", choices=("pdf_rs", "original"), default="pdf_rs")
+    parser.add_argument("--impl", choices=("pdfminer_rs", "original"), default="pdfminer_rs")
     parser.add_argument("--suite", nargs="+", choices=SUITES, default=list(SUITES))
     parser.add_argument("--upstream", type=Path, default=UPSTREAM)
     parser.add_argument("--python-path", type=Path, default=PACKAGE)
@@ -77,14 +77,14 @@ def main() -> None:
                 print(f"  {outcome} on the original: {test}")
         if args.impl == "original":
             continue
-        result = run_suite(root, "pdf_rs", args.python_path, args.extra)
+        result = run_suite(root, "pdfminer_rs", args.python_path, args.extra)
         outcomes = result["outcomes"]
-        print(f"{suite}: pdf_rs:   {describe(outcomes)}")
+        print(f"{suite}: pdfminer_rs:   {describe(outcomes)}")
         for module, stats in result["stats"].items():
             print(f"  {module}: {stats}")
         worse = [t for t, o in expected.items() if o == "passed" and outcomes.get(t) != "passed"]
         for test in worse:
-            print(f"  {outcomes.get(test, 'not run')} only on pdf_rs: {test}")
+            print(f"  {outcomes.get(test, 'not run')} only on pdfminer_rs: {test}")
         if worse:
             broken = True
             print(result["output"][-6000:])

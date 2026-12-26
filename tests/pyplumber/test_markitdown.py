@@ -6,10 +6,10 @@ from markitdown._pdf_limits import PdfLimits, pdf_context
 from markitdown.converters import PdfConverter as Original
 from plumber_samples import GRID, PROSE, pdf
 
-import pdf_rs.markitdown
-import pdf_rs.pdfplumber
-from pdf_rs import _native
-from pdf_rs.markitdown import PdfConverter
+import pdfminer_rs.markitdown
+import pdfminer_rs.pdfplumber
+from pdfminer_rs import _native
+from pdfminer_rs.markitdown import PdfConverter
 
 INFO = StreamInfo(extension=".pdf")
 FILES = {
@@ -74,10 +74,10 @@ def test_replaced_helpers_stay_in_force(monkeypatch):
 def test_register():
     ours, theirs = MarkItDown(), MarkItDown()
     before = [(type(r.converter), r.priority) for r in ours._converters]
-    pdf_rs.markitdown.register(ours)
+    pdfminer_rs.markitdown.register(ours)
     after = [(type(r.converter), r.priority) for r in ours._converters]
     assert after == [(PdfConverter if c is Original else c, p) for c, p in before]
-    pdf_rs.pdfplumber.reset_stats()
+    pdfminer_rs.pdfplumber.reset_stats()
     for data in FILES.values():
         results = []
         for markitdown in (theirs, ours):
@@ -86,10 +86,10 @@ def test_register():
             except Exception as e:
                 results.append((type(e), str(e)))
         assert results[0] == results[1]
-    assert pdf_rs.pdfplumber.stats()["native_pages"] > 0
+    assert pdfminer_rs.pdfplumber.stats()["native_pages"] > 0
 
 
 def test_register_without_a_builtin_converter():
     markitdown = MarkItDown(enable_builtins=False)
-    pdf_rs.markitdown.register(markitdown)
+    pdfminer_rs.markitdown.register(markitdown)
     assert [type(r.converter) for r in markitdown._converters] == [PdfConverter]

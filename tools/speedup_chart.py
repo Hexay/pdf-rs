@@ -57,14 +57,14 @@ def chart(rows: list[tuple[str, ...]]) -> str:
     scale = (WIDTH - LEFT - 72) / max(float(original) for _, _, original, _, _ in rows)
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {height}" width="{WIDTH}" '
-        f'height="{height}" role="img" aria-label="CPU time of the original libraries and pdf-rs">',
+        f'height="{height}" role="img" aria-label="CPU time of the original libraries and pdfminer-rs">',
         style(),
         text("title", 0, 20, "Same calls, same output, less time"),
         text("note", 0, 40, "CPU time for seven real documents. Lower is better."),
         '<rect class="original" y="56" width="12" height="12" rx="2"/>',
         text("note", 18, 67, "original library"),
         '<rect class="ours" x="130" y="56" width="12" height="12" rx="2"/>',
-        text("note", 148, 67, "pdf-rs"),
+        text("note", 148, 67, "pdfminer-rs"),
         f'<rect class="axis" x="{LEFT - 1}" y="{TOP - 4}" width="1" height="{height - TOP - 7}"/>',
     ]
     for i, (library, call, original, ours, speedup) in enumerate(rows):

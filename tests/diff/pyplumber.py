@@ -1,4 +1,4 @@
-"""Random sequences of pdfplumber calls against pdf_rs.pdfplumber, with changes to the dicts, crops
+"""Random sequences of pdfplumber calls against pdfminer_rs.pdfplumber, with changes to the dicts, crops
 and cache flushes in between. Values are compared bit for bit, including int versus float, key
 order and which char dicts the results share with `page.chars`.
 
@@ -23,7 +23,7 @@ import pdfplumber
 from pdfminer import layout
 from plumber_ops import OPS, canon, run_op
 
-import pdf_rs.pdfplumber as native
+import pdfminer_rs.pdfplumber as native
 
 
 def same(a: Any, b: Any) -> bool:

@@ -14,10 +14,10 @@ from markitdown.converter_utils import _pdf as original
 from pdfminer.layout import LAParams
 from pdfminer.pdfinterp import PDFPageInterpreter, PDFResourceManager
 
-from pdf_rs import _native
-from pdf_rs.pdfplumber import PDF, Page
-from pdf_rs.pdfplumber._engine import DECLINES, STATS, reason
-from pdf_rs.pdfplumber._lazy import LazyPdf
+from pdfminer_rs import _native
+from pdfminer_rs.pdfplumber import PDF, Page
+from pdfminer_rs.pdfplumber._engine import DECLINES, STATS, reason
+from pdfminer_rs.pdfplumber._lazy import LazyPdf
 
 _CHAR_LIMIT = "char limit"
 

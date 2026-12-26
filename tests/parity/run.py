@@ -1,6 +1,6 @@
 """Run an implementation over the corpus and compare it with the oracle cache.
 
-Usage: python -P run.py [--impl pdf_rs|original] [--file TEXT ...] [--api PREFIX ...]
+Usage: python -P run.py [--impl pdfminer_rs|original] [--file TEXT ...] [--api PREFIX ...]
                         [--failed] [--sample N] [--jobs N] [--verbose]
 Exit status 1 when anything mismatches. See docs/PARITY.md.
 """
@@ -110,7 +110,7 @@ class Checker:
         self._results = results
         self._timeout = args.timeout
         memory = args.memory * 1024 * 1024
-        extra = [str(p) for p in args.python_path] if args.impl == "pdf_rs" else []
+        extra = [str(p) for p in args.python_path] if args.impl == "pdfminer_rs" else []
         self._tested = Worker(args.impl, extra, memory)
         self._originals = originals
 
@@ -224,7 +224,7 @@ def choose(store: Store, args: argparse.Namespace, last: Path) -> list[Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--impl", choices=NAMES, default="pdf_rs")
+    parser.add_argument("--impl", choices=NAMES, default="pdfminer_rs")
     parser.add_argument("--corpus", type=Path, default=None)
     parser.add_argument("--python-path", type=Path, nargs="+", default=[PACKAGE])
     parser.add_argument("--file", nargs="+", default=[], help="path, hash or origin substrings")
@@ -254,8 +254,8 @@ def main() -> None:
     finally:
         originals.close()
     results.report(args.examples, args.verbose)
-    if args.impl == "pdf_rs" and newest_change(args.python_path) != tested_state:
-        print("\nWARNING: pdf_rs changed during the run, the results mix two versions")
+    if args.impl == "pdfminer_rs" and newest_change(args.python_path) != tested_state:
+        print("\nWARNING: pdfminer_rs changed during the run, the results mix two versions")
     last.write_text(json.dumps(sorted(results.failed)), encoding="utf-8")
     print(f"\n{time.monotonic() - start:.0f}s, {len(results.failed)} (file, group) pairs mismatch")
     sys.exit(bool(results.failed))

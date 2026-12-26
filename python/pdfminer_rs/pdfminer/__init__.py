@@ -11,8 +11,8 @@ from pdfminer import high_level
 from pdfminer.layout import LAParams, LTPage
 from pdfminer.utils import AnyIO, FileOrName, open_filename
 
-from pdf_rs.pdfminer._output import write_native
-from pdf_rs.pdfminer._session import (
+from pdfminer_rs.pdfminer._output import write_native
+from pdfminer_rs.pdfminer._session import (
     Declined,
     Session,
     check_arguments,
@@ -20,7 +20,7 @@ from pdf_rs.pdfminer._session import (
     release_finished,
     selected,
 )
-from pdf_rs.pdfminer._stats import STATS
+from pdfminer_rs.pdfminer._stats import STATS
 
 __all__ = [
     "LAParams",

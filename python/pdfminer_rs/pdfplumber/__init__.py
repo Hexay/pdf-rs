@@ -1,4 +1,4 @@
-"""pdfplumber on the native engine: `import pdf_rs.pdfplumber as pdfplumber`.
+"""pdfplumber on the native engine: `import pdfminer_rs.pdfplumber as pdfplumber`.
 
 Names not listed here come from pdfplumber itself.
 """
@@ -7,10 +7,10 @@ from typing import Any
 
 import pdfplumber as _original
 
-from pdf_rs.pdfplumber._engine import STATS
-from pdf_rs.pdfplumber.page import CroppedPage, FilteredPage, Page
-from pdf_rs.pdfplumber.pdf import PDF
-from pdf_rs.pdfplumber.table import Table
+from pdfminer_rs.pdfplumber._engine import STATS
+from pdfminer_rs.pdfplumber.page import CroppedPage, FilteredPage, Page
+from pdfminer_rs.pdfplumber.pdf import PDF
+from pdfminer_rs.pdfplumber.table import Table
 
 __all__ = ["PDF", "CroppedPage", "FilteredPage", "Page", "Table", "open", "reset_stats", "stats"]
 

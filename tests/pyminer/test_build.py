@@ -15,7 +15,7 @@ from pdfminer.layout import LTChar, LTContainer, LTFigure, LTImage
 from pdfminer.psparser import PSLiteralTable
 from samples import FOUR_PAGES, IMAGE_PAGE, RAISES_ON_THIRD, pdf
 
-from pdf_rs import pdfminer as ours
+from pdfminer_rs import pdfminer as ours
 
 BIG_PAGES = pdf([b"some text " * 300] * 4)
 

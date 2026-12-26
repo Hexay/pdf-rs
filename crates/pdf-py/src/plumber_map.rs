@@ -16,7 +16,7 @@ use std::sync::Arc;
 
 type Any<'py> = Bound<'py, PyAny>;
 
-#[pyclass(frozen, module = "pdf_rs._native")]
+#[pyclass(frozen, module = "pdfminer_rs._native")]
 pub struct NativeTextMap {
     pub map: TextMap,
     pub chars: Arc<Vec<PChar>>,

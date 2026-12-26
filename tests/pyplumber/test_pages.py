@@ -7,7 +7,7 @@ from pdfplumber.utils.exceptions import PdfminerException
 from plumber_ops import canon
 from plumber_samples import GRID, PROSE, RECT, pdf, text
 
-import pdf_rs.pdfplumber as native
+import pdfminer_rs.pdfplumber as native
 
 DATA = pdf(PROSE + RECT, GRID)
 

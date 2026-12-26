@@ -9,13 +9,13 @@ from pdfplumber.page import FilteredPage as _FilteredPage
 from pdfplumber.page import Page as _Page
 from pdfplumber.table import TableSettings
 
-from pdf_rs import _native
-from pdf_rs.pdfplumber._edges import EDGE_CACHES, EdgePage
-from pdf_rs.pdfplumber._engine import DECLINES, NATIVE_ATTRS, STATS, Source, either, reason
-from pdf_rs.pdfplumber._layout import hooks
-from pdf_rs.pdfplumber._options import explicit_edges, text_word_options, word_options
-from pdf_rs.pdfplumber._textmap import TextMap
-from pdf_rs.pdfplumber.table import Table
+from pdfminer_rs import _native
+from pdfminer_rs.pdfplumber._edges import EDGE_CACHES, EdgePage
+from pdfminer_rs.pdfplumber._engine import DECLINES, NATIVE_ATTRS, STATS, Source, either, reason
+from pdfminer_rs.pdfplumber._layout import hooks
+from pdfminer_rs.pdfplumber._options import explicit_edges, text_word_options, word_options
+from pdfminer_rs.pdfplumber._textmap import TextMap
+from pdfminer_rs.pdfplumber.table import Table
 
 
 class Page(EdgePage):

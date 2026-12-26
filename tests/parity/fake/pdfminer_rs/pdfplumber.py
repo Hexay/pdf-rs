@@ -1,10 +1,10 @@
-"""Fake `pdf_rs.pdfplumber`."""
+"""Fake `pdfminer_rs.pdfplumber`."""
 
 from typing import Any
 
 import pdfplumber
 
-from pdf_rs import FAULT, Counters
+from pdfminer_rs import FAULT, Counters
 
 _COUNTERS = Counters()
 stats = _COUNTERS.stats

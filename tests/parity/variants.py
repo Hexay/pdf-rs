@@ -5,7 +5,7 @@ shuffled   on a heap whose free slots are in random order, and with `id()` in pd
            replaced by reverse creation order: a possible outcome of the original in which every
            dependence on addresses should show
 creation   with that `id()` replaced by creation order: the tie-break that docs/CONTRACT.md rule 7
-           prescribes, and hence the exact expectation for pdf_rs
+           prescribes, and hence the exact expectation for pdfminer_rs
 """
 
 import builtins

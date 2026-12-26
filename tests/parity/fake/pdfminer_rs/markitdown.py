@@ -1,4 +1,4 @@
-"""Fake `pdf_rs.markitdown`."""
+"""Fake `pdfminer_rs.markitdown`."""
 
 from markitdown.converters import PdfConverter
 

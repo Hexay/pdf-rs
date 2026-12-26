@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-UPSTREAM = Path(os.environ.get("PDF_RS_UPSTREAM", ROOT.parent / "upstream"))
+UPSTREAM = Path(os.environ.get("PDFMINER_RS_UPSTREAM", ROOT.parent / "upstream"))
 
 if not UPSTREAM.is_dir():
     print(f"no checkouts at {UPSTREAM}: see docs/PARITY.md, Setup", file=sys.stderr)

@@ -1,4 +1,4 @@
-//! Python bindings: `pdf_rs._native`. See docs/CONTRACT.md.
+//! Python bindings: `pdfminer_rs._native`. See docs/CONTRACT.md.
 use pyo3::prelude::*;
 
 mod doc;

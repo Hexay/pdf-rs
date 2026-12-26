@@ -16,10 +16,10 @@ from pdfplumber.pdf import PDF as _PDF
 from pdfplumber.utils import resolve_and_decode
 from pdfplumber.utils.exceptions import PdfminerException
 
-from pdf_rs import _native
-from pdf_rs.pdfplumber._engine import DECLINES, STATS, reason
-from pdf_rs.pdfplumber._lazy import LazyPdf
-from pdf_rs.pdfplumber.page import Page
+from pdfminer_rs import _native
+from pdfminer_rs.pdfplumber._engine import DECLINES, STATS, reason
+from pdfminer_rs.pdfplumber._lazy import LazyPdf
+from pdfminer_rs.pdfplumber.page import Page
 
 logger = logging.getLogger("pdfplumber.pdf")
 

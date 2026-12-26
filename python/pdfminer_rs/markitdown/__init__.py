@@ -1,7 +1,7 @@
 """markitdown's PDF converter on the native engine.
 
     md = MarkItDown()
-    pdf_rs.markitdown.register(md)
+    pdfminer_rs.markitdown.register(md)
 
 markitdown's own conversion code runs unchanged; only its `open_pdf` and `extract_text` are
 replaced, by versions that share one parse of the file.
@@ -15,7 +15,7 @@ from markitdown import DocumentConverterResult, MarkItDown, StreamInfo
 from markitdown.converter_utils import _pdf
 from markitdown.converters import PdfConverter as _PdfConverter
 
-from pdf_rs.markitdown._session import Session
+from pdfminer_rs.markitdown._session import Session
 
 __all__ = ["PdfConverter", "register"]
 

@@ -1,4 +1,4 @@
-"""Counters behind `pdf_rs.pdfminer.stats()`."""
+"""Counters behind `pdfminer_rs.pdfminer.stats()`."""
 
 import threading
 from collections import Counter

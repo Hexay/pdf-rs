@@ -1,4 +1,4 @@
-"""pdf_rs.pdfminer against pdfminer.high_level: results, exceptions, layout objects, bytes.
+"""pdfminer_rs.pdfminer against pdfminer.high_level: results, exceptions, layout objects, bytes.
 
 Usage: python tests/diff/pyminer.py [--mutations N] [--seed N] [--jobs N] PDF_OR_DIRECTORY...
 
@@ -31,7 +31,7 @@ from pdfminer.layout import LAParams  # noqa: E402
 from pdfminer.pdfdocument import PDFDocument, PDFPasswordIncorrect  # noqa: E402
 from pdfminer.pdfparser import PDFParser  # noqa: E402
 
-from pdf_rs import pdfminer as ours  # noqa: E402
+from pdfminer_rs import pdfminer as ours  # noqa: E402
 
 LAPARAMS: dict[str, dict[str, Any]] = {
     "default": {},

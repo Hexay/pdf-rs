@@ -14,8 +14,8 @@ from pdfminer.pdfinterp import PDFPageInterpreter, PDFResourceManager
 from pdfminer.pdfpage import PDFPage
 from pdfminer.pdfparser import PDFParser
 
-from pdf_rs import _native
-from pdf_rs.pdfminer._stats import STATS
+from pdfminer_rs import _native
+from pdfminer_rs.pdfminer._stats import STATS
 
 
 class Declined(Exception):

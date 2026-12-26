@@ -8,8 +8,8 @@ from typing import Any
 
 from pdfplumber.page import Page as _Page
 
-from pdf_rs import _native
-from pdf_rs.pdfplumber._engine import DECLINES, STATS, Source, reason
+from pdfminer_rs import _native
+from pdfminer_rs.pdfplumber._engine import DECLINES, STATS, Source, reason
 
 # Members whose results the native layout stands in for. Overriding one turns it off.
 _HOOKED = (
@@ -21,7 +21,7 @@ _HOOKED = (
 def hooks(cls: type) -> dict[str, Any]:
     def known(member: Any) -> Any:
         module = getattr(member, "fget", member).__module__
-        return member if module.startswith(("pdfplumber.", "pdf_rs.")) else None
+        return member if module.startswith(("pdfplumber.", "pdfminer_rs.")) else None
 
     return {name: known(getattr(cls, name)) for name in _HOOKED}
 

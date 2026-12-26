@@ -1,5 +1,5 @@
 """The implementations under comparison, behind one interface: the original in the variants of
-variants.py, and pdf_rs."""
+variants.py, and pdfminer_rs."""
 
 import importlib
 import io
@@ -10,7 +10,7 @@ from typing import Any
 
 import variants
 
-NAMES = (*variants.NAMES, "pdf_rs")
+NAMES = (*variants.NAMES, "pdfminer_rs")
 _COUNTERS = ("native", "fallback", "native_pages", "fallback_pages")
 
 
@@ -65,33 +65,33 @@ def _missing(name: str) -> Any:
     return fail
 
 
-def _load_pdf_rs() -> Implementation:
-    miner = importlib.import_module("pdf_rs.pdfminer")
+def _load_pdfminer_rs() -> Implementation:
+    miner = importlib.import_module("pdfminer_rs.pdfminer")
     counted = [miner]
     try:
-        plumber = importlib.import_module("pdf_rs.pdfplumber")
+        plumber = importlib.import_module("pdfminer_rs.pdfplumber")
         counted.append(plumber)
     except ModuleNotFoundError as e:
-        if e.name != "pdf_rs.pdfplumber":
+        if e.name != "pdfminer_rs.pdfplumber":
             raise
-        plumber = type("Missing", (), {"open": staticmethod(_missing("pdf_rs.pdfplumber"))})
+        plumber = type("Missing", (), {"open": staticmethod(_missing("pdfminer_rs.pdfplumber"))})
     try:
-        adapter = importlib.import_module("pdf_rs.markitdown")
+        adapter = importlib.import_module("pdfminer_rs.markitdown")
         converter = adapter.PdfConverter
         if hasattr(adapter, "stats"):
             counted.append(adapter)
     except ModuleNotFoundError as e:
-        if e.name != "pdf_rs.markitdown":
+        if e.name != "pdfminer_rs.markitdown":
             raise
-        converter = _missing("pdf_rs.markitdown")
+        converter = _missing("pdfminer_rs.markitdown")
     return PdfRs(miner, plumber, converter, counted)
 
 
 def load(name: str) -> Implementation:
     # Only markitdown's file type detection uses it, and it loads the whole of onnxruntime.
     sys.modules.setdefault("magika", ModuleType("magika"))
-    if name == "pdf_rs":
-        return _load_pdf_rs()
+    if name == "pdfminer_rs":
+        return _load_pdfminer_rs()
     import pdfplumber
     from markitdown.converters import PdfConverter
     from pdfminer import high_level

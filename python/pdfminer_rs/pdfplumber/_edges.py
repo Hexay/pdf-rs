@@ -6,9 +6,9 @@ from typing import Any
 from pdfplumber import utils
 from pdfplumber.container import Container
 
-from pdf_rs import _native
-from pdf_rs.pdfplumber._engine import DECLINES, STATS, reason
-from pdf_rs.pdfplumber._layout import LayoutPage
+from pdfminer_rs import _native
+from pdfminer_rs.pdfplumber._engine import DECLINES, STATS, reason
+from pdfminer_rs.pdfplumber._layout import LayoutPage
 
 EDGE_CACHES = {"_edges", "_rect_edges", "_curve_edges"}
 _ORIGINALS = {name: getattr(Container, name) for name in ("rect_edges", "curve_edges", "edges")}

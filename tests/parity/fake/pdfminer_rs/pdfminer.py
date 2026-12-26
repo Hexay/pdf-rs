@@ -1,4 +1,4 @@
-"""Fake `pdf_rs.pdfminer`."""
+"""Fake `pdfminer_rs.pdfminer`."""
 
 from collections.abc import Iterator
 from typing import Any
@@ -6,7 +6,7 @@ from typing import Any
 from pdfminer import high_level
 from pdfminer.layout import LTChar
 
-from pdf_rs import FAULT, Counters, bend_number, misbehave
+from pdfminer_rs import FAULT, Counters, bend_number, misbehave
 
 _COUNTERS = Counters()
 stats = _COUNTERS.stats

@@ -14,8 +14,8 @@ from typing import Any
 
 from pdfminer.converter import PDFConverter
 
-from pdf_rs.pdfminer._session import Declined, Session, check_arguments, finish, selected
-from pdf_rs.pdfminer._stats import STATS
+from pdfminer_rs.pdfminer._session import Declined, Session, check_arguments, finish, selected
+from pdfminer_rs.pdfminer._stats import STATS
 
 _JOINED = (io.StringIO, io.TextIOWrapper, io.BytesIO, io.BufferedWriter, io.BufferedRandom)
 # Encoding a joined string must equal joining the encoded pieces: no BOM, no shift state.

@@ -5,8 +5,8 @@ from typing import Any
 
 from pdfplumber.utils.text import TextMap as _TextMap
 
-from pdf_rs import _native
-from pdf_rs.pdfplumber._engine import DECLINES, STATS, Source, reason
+from pdfminer_rs import _native
+from pdfminer_rs.pdfplumber._engine import DECLINES, STATS, Source, reason
 
 
 class TextMap(_TextMap):

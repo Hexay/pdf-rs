@@ -3,14 +3,31 @@ requires = ["maturin>=1.9.4,<2"]
 build-backend = "maturin"
 
 [project]
-name = "pdf-rs"
+name = "pdfminer-rs"
 description = "Faster, bit-exact drop-in replacements for pdfminer.six and pdfplumber"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE", "THIRD-PARTY-NOTICES.md"]
 readme = "README.md"
 dynamic = ["version"]
+authors = [{ name = "Hexay" }]
+keywords = ["pdf", "pdfminer", "pdfplumber", "markitdown", "text extraction"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Rust",
+    "Topic :: Text Processing",
+]
 dependencies = ["pdfminer.six==20260107"]
+
+[project.urls]
+Repository = "https://github.com/Hexay/pdfminer-rs"
+Issues = "https://github.com/Hexay/pdfminer-rs/issues"
 
 [project.optional-dependencies]
 plumber = ["pdfplumber==0.11.11"]
@@ -18,7 +35,7 @@ markitdown = ["markitdown[pdf]==0.1.10", "pdfplumber==0.11.11"]
 
 [tool.maturin]
 manifest-path = "crates/pdf-py/Cargo.toml"
-module-name = "pdf_rs._native"
+module-name = "pdfminer_rs._native"
 python-source = "python"
 
 [tool.pytest.ini_options]

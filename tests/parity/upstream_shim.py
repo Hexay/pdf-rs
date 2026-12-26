@@ -1,7 +1,7 @@
-"""pytest plugin: gives the upstream test modules the pdf_rs functions and classes.
+"""pytest plugin: gives the upstream test modules the pdfminer_rs functions and classes.
 
 Loaded with `-p upstream_shim` by upstream_suites.py; it stands in for a conftest because the
-upstream checkouts stay untouched. Only the globals of test and tool modules are replaced: pdf_rs
+upstream checkouts stay untouched. Only the globals of test and tool modules are replaced: pdfminer_rs
 itself falls back to the real pdfminer and pdfplumber, which must therefore keep their functions.
 """
 
@@ -18,7 +18,7 @@ import pdfminer.high_level
 import pdfplumber
 import pytest
 
-ENABLED = os.environ["PARITY_IMPL"] == "pdf_rs"
+ENABLED = os.environ["PARITY_IMPL"] == "pdfminer_rs"
 REPORT = Path(os.environ["PARITY_REPORT"])
 MINER = ("extract_text", "extract_pages", "extract_text_to_fp")
 PLUMBER = ("open", "PDF")
@@ -40,8 +40,8 @@ class Overlay(ModuleType):
 
 def _replacements() -> dict[int, Any]:
     """id of the original object -> what test modules shall see instead."""
-    miner = importlib.import_module("pdf_rs.pdfminer")
-    plumber = importlib.import_module("pdf_rs.pdfplumber")
+    miner = importlib.import_module("pdfminer_rs.pdfminer")
+    plumber = importlib.import_module("pdfminer_rs.pdfplumber")
     functions = {name: getattr(miner, name) for name in MINER}
     classes = {name: getattr(plumber, name) for name in PLUMBER if hasattr(plumber, name)}
     high_level = Overlay(pdfminer.high_level, functions)
@@ -88,6 +88,6 @@ def pytest_runtest_logreport(report: pytest.TestReport) -> None:
 def pytest_sessionfinish() -> None:
     stats = {}
     if ENABLED:
-        for name in ("pdf_rs.pdfminer", "pdf_rs.pdfplumber"):
+        for name in ("pdfminer_rs.pdfminer", "pdfminer_rs.pdfplumber"):
             stats[name] = sys.modules[name].stats()
     REPORT.write_text(json.dumps({"outcomes": _outcomes, "stats": stats}), encoding="utf-8")

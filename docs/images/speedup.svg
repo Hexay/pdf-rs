@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 438" width="720" height="438" role="img" aria-label="CPU time of the original libraries and pdf-rs">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 438" width="720" height="438" role="img" aria-label="CPU time of the original libraries and pdfminer-rs">
 <style>.title{font:600 15px system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif}.call{font:600 13px system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif}.note{font:13px system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif}.time{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.fast{font:600 13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.title{fill:#0b0b0b}.call{fill:#0b0b0b}.fast{fill:#0b0b0b}.note{fill:#52514e}.time{fill:#52514e}.ours{fill:#2a78d6}.original{fill:#898781}.axis{fill:#c3c2b7}@media (prefers-color-scheme:dark){.title{fill:#f0efec}.call{fill:#f0efec}.fast{fill:#f0efec}.note{fill:#c3c2b7}.time{fill:#c3c2b7}.ours{fill:#3987e5}.original{fill:#6e6d68}.axis{fill:#383835}}</style>
 <text class="title" x="0.0" y="20">Same calls, same output, less time</text>
 <text class="note" x="0.0" y="40">CPU time for seven real documents. Lower is better.</text>
 <rect class="original" y="56" width="12" height="12" rx="2"/>
 <text class="note" x="18.0" y="67">original library</text>
 <rect class="ours" x="130" y="56" width="12" height="12" rx="2"/>
-<text class="note" x="148.0" y="67">pdf-rs</text>
+<text class="note" x="148.0" y="67">pdfminer-rs</text>
 <rect class="axis" x="127" y="84" width="1" height="343"/>
 <text class="call" x="0.0" y="101">extract_text</text>
 <text class="note" x="0.0" y="119">pdfminer.six</text>

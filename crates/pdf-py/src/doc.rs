@@ -17,7 +17,7 @@ pub use release::release_document;
 
 /// Also stands in for `PDFDocument` as `PDFObjRef.doc`: attributes it does not have itself come
 /// from the original document, which is opened on first need.
-#[pyclass(frozen, weakref, module = "pdf_rs._native")]
+#[pyclass(frozen, weakref, module = "pdfminer_rs._native")]
 pub struct NativeDocument {
     pub doc: Arc<Document>,
     pub pages: Arc<Vec<Page>>,

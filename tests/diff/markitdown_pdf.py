@@ -1,4 +1,4 @@
-"""markitdown's PdfConverter against pdf_rs.markitdown: same Markdown, or the same exception, also
+"""markitdown's PdfConverter against pdfminer_rs.markitdown: same Markdown, or the same exception, also
 with limits set just below, at and above what each file needs.
 
     python tests/diff/markitdown_pdf.py [--limits N] [--jobs N] FILE_OR_DIR...
@@ -24,8 +24,8 @@ from markitdown._pdf_limits import PdfLimits, pdf_context
 from markitdown.converters import PdfConverter as Original
 from pdfminer import layout
 
-import pdf_rs.pdfplumber
-from pdf_rs.markitdown import PdfConverter
+import pdfminer_rs.pdfplumber
+from pdfminer_rs.markitdown import PdfConverter
 
 
 def convert(converter: Any, data: bytes, limits: PdfLimits) -> tuple[Any, int]:
@@ -54,7 +54,7 @@ def compare_file(job: tuple[str, int]) -> tuple[str, int, list[str], dict[str, A
     known: dict[int, tuple[int, Any]] = {}
     # Creation order instead of addresses, see pyplumber.py.
     layout.id = lambda o: known.setdefault(id(o), (len(known), o))[0]
-    pdf_rs.pdfplumber.reset_stats()
+    pdfminer_rs.pdfplumber.reset_stats()
     data = pathlib.Path(path).read_bytes()
     r = random.Random(pathlib.Path(path).name)
     problems = []
@@ -71,7 +71,7 @@ def compare_file(job: tuple[str, int]) -> tuple[str, int, list[str], dict[str, A
         b, b_chars = convert(PdfConverter(), data, limits)
         if a != b or (isinstance(a, str) and a_chars != b_chars):
             problems.append(f"{limits} ({chars} chars, {a_chars} vs {b_chars})\n   {a!r:.300}\n   {b!r:.300}")
-    return path, count + 1, problems, pdf_rs.pdfplumber.stats()
+    return path, count + 1, problems, pdfminer_rs.pdfplumber.stats()
 
 
 def main() -> int:

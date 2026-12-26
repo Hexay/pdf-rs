@@ -1,4 +1,4 @@
-"""CPU time and peak memory of pdf_rs against the original libraries.
+"""CPU time and peak memory of pdfminer_rs against the original libraries.
 
     .venv/Scripts/python.exe tools/bench.py [--api NAME ...] [--repeat N] [--limit SECONDS] PDF_OR_DIR...
 
@@ -30,7 +30,7 @@ if impl == "original":
         from markitdown.converters import PdfConverter
 else:
     import importlib
-    lib = importlib.import_module("pdf_rs." + library)
+    lib = importlib.import_module("pdfminer_rs." + library)
     PdfConverter = getattr(lib, "PdfConverter", None)
 
 def plumber(method):
@@ -70,7 +70,7 @@ if sys.platform == "win32":
 else:
     import resource
     peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * (1 if sys.platform == "darwin" else 1024)
-stats = lib.stats() if impl == "pdf_rs" and hasattr(lib, "stats") else {}
+stats = lib.stats() if impl == "pdfminer_rs" and hasattr(lib, "stats") else {}
 print(json.dumps({"cpu": cpu, "wall": wall, "mb": peak / 1e6, "fallback": stats.get("fallback", 0)}))
 """
 
@@ -104,10 +104,10 @@ def main():
     files = [f for p in args.paths for f in (sorted(p.rglob("*.pdf")) if p.is_dir() else [p])]
     for api in args.api:
         rows = []
-        print(f"\n{api}\n{'original':>10} {'pdf_rs':>9} {'ratio':>7} {'MB':>12}  file")
+        print(f"\n{api}\n{'original':>10} {'pdfminer_rs':>9} {'ratio':>7} {'MB':>12}  file")
         for path in files:
             old = best([measure("original", api, path, args.limit)])
-            new = best([measure("pdf_rs", api, path, args.limit) for _ in range(args.repeat)])
+            new = best([measure("pdfminer_rs", api, path, args.limit) for _ in range(args.repeat)])
             if not old or not new:
                 print(f"{'failed or over the limit':>42}  {path.name}")
                 continue

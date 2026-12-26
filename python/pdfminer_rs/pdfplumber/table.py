@@ -4,9 +4,9 @@ from typing import Any
 
 from pdfplumber.table import Table as _Table
 
-from pdf_rs import _native
-from pdf_rs.pdfplumber._engine import either
-from pdf_rs.pdfplumber._options import text_word_options
+from pdfminer_rs import _native
+from pdfminer_rs.pdfplumber._engine import either
+from pdfminer_rs.pdfplumber._options import text_word_options
 
 
 class Table(_Table):

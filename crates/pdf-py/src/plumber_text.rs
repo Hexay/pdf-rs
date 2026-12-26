@@ -15,7 +15,7 @@ use pyo3::types::{PyBool, PyDict, PyList, PyString};
 use rustc_hash::FxHashMap;
 use std::sync::Arc;
 
-#[pyclass(frozen, module = "pdf_rs._native")]
+#[pyclass(frozen, module = "pdfminer_rs._native")]
 pub struct Chars {
     pub chars: Arc<Vec<PChar>>,
     /// `fontname` by `PChar::extra`; only filled for native chars grouped by font name.

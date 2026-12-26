@@ -35,7 +35,7 @@ pub struct Shape {
     pub geo: Geo,
 }
 
-#[pyclass(frozen, module = "pdf_rs._native")]
+#[pyclass(frozen, module = "pdfminer_rs._native")]
 pub struct ObjectSet {
     pub root: Arc<Root>,
     /// The keys of `page.objects`, kept by crops even when nothing is left.

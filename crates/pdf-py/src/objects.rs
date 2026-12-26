@@ -13,7 +13,7 @@ use pyo3::types::{PyBool, PyBytes, PyDict, PyFloat, PyInt, PyList, PyString, PyT
 use std::sync::Arc;
 
 pyo3::create_exception!(
-    pdf_rs._native,
+    pdfminer_rs._native,
     NativeUnsupported,
     PyException,
     "The native engine cannot answer exactly; use the original library."

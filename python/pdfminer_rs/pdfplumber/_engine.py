@@ -3,8 +3,8 @@
 from collections.abc import Callable
 from typing import Any
 
-from pdf_rs import _native
-from pdf_rs.pdfminer._stats import Stats
+from pdfminer_rs import _native
+from pdfminer_rs.pdfminer._stats import Stats
 
 STATS = Stats()
 
@@ -27,7 +27,7 @@ def either(native: Callable[..., Any], original: Callable[..., Any], kwargs: dic
     """`native(**kwargs)`, or `original(**kwargs)` when the engine declines or when someone has
     replaced pdfplumber's own method."""
     try:
-        if not original.__module__.startswith(("pdfplumber.", "pdf_rs.")):
+        if not original.__module__.startswith(("pdfplumber.", "pdfminer_rs.")):
             raise _native.NativeUnsupported("patched method")
         result = native(**kwargs)
     except DECLINES as e:

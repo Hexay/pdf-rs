@@ -1,4 +1,4 @@
-//! Native entry points behind `pdf_rs.pdfminer`.
+//! Native entry points behind `pdfminer_rs.pdfminer`.
 use crate::doc::{NativeDocument, release_document, run};
 use crate::objects::{NativeUnsupported, num_from_py};
 use pdf_core::document::Page;

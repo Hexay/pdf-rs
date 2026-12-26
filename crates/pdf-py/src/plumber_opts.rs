@@ -75,7 +75,7 @@ impl<'py> Kwargs<'_, 'py> {
 }
 
 /// From a `WordExtractor` instance.
-#[pyclass(frozen, module = "pdf_rs._native")]
+#[pyclass(frozen, module = "pdfminer_rs._native")]
 pub struct WordOpts(pub WordOptions);
 
 #[pymethods]
@@ -149,7 +149,7 @@ fn textmap_options(kwargs: &Bound<'_, PyDict>, words: &WordOptions) -> PyResult<
     })
 }
 
-#[pyclass(frozen, module = "pdf_rs._native")]
+#[pyclass(frozen, module = "pdfminer_rs._native")]
 pub struct TextMapOpts(pub TextMapOptions);
 
 #[pymethods]
@@ -161,7 +161,7 @@ impl TextMapOpts {
 }
 
 /// The kwargs `Table.extract` passes to `utils.extract_text`.
-#[pyclass(frozen, module = "pdf_rs._native")]
+#[pyclass(frozen, module = "pdfminer_rs._native")]
 pub struct ExtractOpts(pub ExtractOptions);
 
 #[pymethods]

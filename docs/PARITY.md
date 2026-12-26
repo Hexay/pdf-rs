@@ -1,6 +1,6 @@
 # Parity harness
 
-Decides whether pdf_rs returns exactly what pdfminer.six, pdfplumber and markitdown return.
+Decides whether pdfminer_rs returns exactly what pdfminer.six, pdfplumber and markitdown return.
 Code: `tests/parity/`. Data: `corpus/` in the main checkout (git-ignored; override with `--corpus` or
 `PARITY_CORPUS`). `PY` below stands for `python -P` in the environment from Setup.
 
@@ -16,19 +16,19 @@ git clone --branch v0.11.11 https://github.com/jsvine/pdfplumber ../upstream/pdf
 git clone --branch v0.1.10 https://github.com/microsoft/markitdown ../upstream/markitdown
 ```
 
-The tests read their sample PDFs from these checkouts. Set `PDF_RS_UPSTREAM` to keep them somewhere
+The tests read their sample PDFs from these checkouts. Set `PDFMINER_RS_UPSTREAM` to keep them somewhere
 other than `../upstream`. Then collect the corpus and build the oracle, both described below.
 
 ## Daily use
 
 ```
-PY tests/parity/run.py                          # whole corpus, pdf_rs from this checkout's python/
+PY tests/parity/run.py                          # whole corpus, pdfminer_rs from this checkout's python/
 PY tests/parity/run.py --sample 20              # every 20th file
 PY tests/parity/run.py --file pdffill issue-71  # path, hash or origin contains one of these
 PY tests/parity/run.py --api miner.xml plumber  # group name prefixes
 PY tests/parity/run.py --failed --verbose       # only what mismatched last time, every example
 PY tests/parity/run.py --impl original          # the original against its own cache
-PY tests/parity/upstream_suites.py              # upstream's test suites on pdf_rs
+PY tests/parity/upstream_suites.py              # upstream's test suites on pdfminer_rs
 ```
 
 `--python-path` points at another checkout's `python/`. Exit status 1 means at least one mismatch.
@@ -41,7 +41,7 @@ One verdict per file and section (a section is one API or option set, see `apis.
 
 | Verdict | Meaning |
 |---|---|
-| native | equal, and pdf_rs's counters show native code and no fallback |
+| native | equal, and pdfminer_rs's counters show native code and no fallback |
 | fallback | equal, but the original library produced at least part of it; reasons are listed |
 | uncounted | equal, but no counter moved, so nothing is known about native code (inherited members, or a missing `count`) |
 | explained | equal only to another run of the original, which disagrees with itself on this file |
@@ -51,11 +51,11 @@ One verdict per file and section (a section is one API or option set, see `apis.
 Only `native` is evidence for the port. Mismatches are grouped by the first difference: section,
 node type, key, and whether an int met a float or only the last digits differ.
 
-## What pdf_rs has to provide
+## What pdfminer_rs has to provide
 
-- `pdf_rs.pdfminer`: `extract_text`, `extract_pages`, `extract_text_to_fp`, `stats`.
-- `pdf_rs.pdfplumber`: `open`, `PDF`, `stats`.
-- `pdf_rs.markitdown`: `PdfConverter`, and `stats` unless it counts in the other two.
+- `pdfminer_rs.pdfminer`: `extract_text`, `extract_pages`, `extract_text_to_fp`, `stats`.
+- `pdfminer_rs.pdfplumber`: `open`, `PDF`, `stats`.
+- `pdfminer_rs.markitdown`: `PdfConverter`, and `stats` unless it counts in the other two.
 
 `stats()` returns cumulative `native`, `fallback`, `native_pages`, `fallback_pages` and
 `reasons` (text to count). Missing keys count as zero. The harness takes differences around every

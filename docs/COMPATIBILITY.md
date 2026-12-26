@@ -1,14 +1,14 @@
 # Compatibility
 
-pdf-rs matches pdfminer.six 20260107, pdfplumber 0.11.11 and markitdown 0.1.10. Input the engine
+pdfminer-rs matches pdfminer.six 20260107, pdfplumber 0.11.11 and markitdown 0.1.10. Input the engine
 does not reproduce exactly is handed to the original library, which stays installed as a dependency.
-`pdf_rs.pdfminer.stats()` and `pdf_rs.pdfplumber.stats()` count native calls and fallbacks.
+`pdfminer_rs.pdfminer.stats()` and `pdfminer_rs.pdfplumber.stats()` count native calls and fallbacks.
 
 ## Known differences
 
 - pdfminer's log messages are not emitted.
 - pdfminer orders equally distant text boxes by memory address, so its own output can vary between
-  runs. pdf-rs always uses creation order.
+  runs. pdfminer-rs always uses creation order.
 - The position of a stream passed in by the caller can differ after a call.
 - Replacing `extract_words` in a subclass does not affect table finding with the `text` strategy.
 - Running out of memory inside the engine ends the process instead of raising `MemoryError`.

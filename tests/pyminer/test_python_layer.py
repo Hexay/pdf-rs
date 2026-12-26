@@ -15,8 +15,8 @@ from pdfminer import high_level
 from pdfminer.layout import LAParams
 from samples import FOUR_PAGES, RAISES_ON_THIRD
 
-from pdf_rs import pdfminer as ours
-from pdf_rs.pdfminer import _session
+from pdfminer_rs import pdfminer as ours
+from pdfminer_rs.pdfminer import _session
 
 FAKES = {
     "native": lambda: FakeNative(),

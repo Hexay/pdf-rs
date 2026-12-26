@@ -1,4 +1,4 @@
-# pdf-rs
+# pdfminer-rs
 
 Fast, drop-in replacements for the slow parts of [pdfminer.six](https://github.com/pdfminer/pdfminer.six)
 and [pdfplumber](https://github.com/jsvine/pdfplumber), written in Rust, with an adapter for
@@ -7,26 +7,26 @@ and [pdfplumber](https://github.com/jsvine/pdfplumber), written in Rust, with an
 Same API, same output, 21 to 154 times less CPU time.
 
 <p align="center">
-  <img src="docs/images/speedup.svg" width="720"
-       alt="Bar chart of CPU time for the original libraries and pdf-rs; the values are in the Benchmarks table">
+  <img src="https://raw.githubusercontent.com/Hexay/pdfminer-rs/main/docs/images/speedup.svg" width="720"
+       alt="Bar chart of CPU time for the original libraries and pdfminer-rs; the values are in the Benchmarks table">
 </p>
 
 ## Install
 
-Requires Python 3.11 or later and a [Rust toolchain](https://rustup.rs).
-
 ```sh
-pip install ".[plumber,markitdown]"
+pip install "pdfminer-rs[plumber,markitdown]"
 ```
 
-Leave out the extras you don't need.
+Leave out the extras you don't need. Requires Python 3.11 or later. There are wheels for Linux and
+macOS (x86-64 and ARM) and Windows (x86-64); anywhere else, pip builds it with a
+[Rust toolchain](https://rustup.rs).
 
 ## Usage
 
 **pdfminer.six**
 
 ```python
-from pdf_rs.pdfminer import extract_text
+from pdfminer_rs.pdfminer import extract_text
 
 text = extract_text("report.pdf")
 ```
@@ -34,7 +34,7 @@ text = extract_text("report.pdf")
 **pdfplumber**
 
 ```python
-import pdf_rs.pdfplumber as pdfplumber
+import pdfminer_rs.pdfplumber as pdfplumber
 
 with pdfplumber.open("report.pdf") as pdf:
     tables = pdf.pages[0].extract_tables()
@@ -44,16 +44,16 @@ with pdfplumber.open("report.pdf") as pdf:
 
 ```python
 from markitdown import MarkItDown
-import pdf_rs.markitdown
+import pdfminer_rs.markitdown
 
 md = MarkItDown()
-pdf_rs.markitdown.register(md)
+pdfminer_rs.markitdown.register(md)
 print(md.convert("report.pdf").markdown)
 ```
 
 ## Benchmarks
 
-| Library | Call | Original | pdf-rs | Speedup |
+| Library | Call | Original | pdfminer-rs | Speedup |
 |---|---|---:|---:|---:|
 | pdfminer.six | `extract_text` | 71.5 s | 0.46 s | 154x |
 | pdfminer.six | `extract_pages` | 71.8 s | 3.35 s | 21x |
@@ -72,10 +72,10 @@ Output was compared with the original libraries on 2,336 PDFs, with no differenc
 the originals derive from memory addresses. Input the engine can't reproduce exactly is handed to the
 original library.
 
-See [compatibility](docs/COMPATIBILITY.md) for supported versions and known differences, and
-[the parity harness](docs/PARITY.md) for how it is tested.
+See [compatibility](https://github.com/Hexay/pdfminer-rs/blob/main/docs/COMPATIBILITY.md) for supported versions and known differences, and
+[the parity harness](https://github.com/Hexay/pdfminer-rs/blob/main/docs/PARITY.md) for how it is tested.
 
 ## License
 
-[MIT](LICENSE). Based on pdfminer.six, pdfplumber and markitdown; see
-[third-party notices](THIRD-PARTY-NOTICES.md).
+[MIT](https://github.com/Hexay/pdfminer-rs/blob/main/LICENSE). Based on pdfminer.six, pdfplumber and markitdown; see
+[third-party notices](https://github.com/Hexay/pdfminer-rs/blob/main/THIRD-PARTY-NOTICES.md).

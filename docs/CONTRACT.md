@@ -1,4 +1,4 @@
-# pdf-rs contract
+# pdfminer-rs contract
 
 Bit-exact, faster replacements for pdfminer.six **20260107** and pdfplumber **0.11.11**, plus a
 markitdown **0.1.10** adapter. Reference interpreter: CPython 3.12. [PARITY.md](PARITY.md) covers
@@ -35,15 +35,15 @@ setup and testing.
 | pdf-core | psparser, pdfparser, pdfdocument, pdfpage, filters, cmapdb, pdffont, pdfinterp, render_string | - |
 | pdf-layout | layout.py, PDFLayoutAnalyzer, Text/HTML/XML/HOCR converters | pdf-core |
 | pdf-plumber | process_object for chars, clustering, words, textmap, dedupe, tables | pdf-layout |
-| pdf-py | PyO3 module `pdf_rs._native` (abi3, 3.10+) | all |
+| pdf-py | PyO3 module `pdfminer_rs._native` (abi3, 3.10+) | all |
 
-Python packages in `python/pdf_rs/`:
+Python packages in `python/pdfminer_rs/`:
 
-- `pdf_rs.pdfminer`: `extract_text`, `extract_pages`, `extract_text_to_fp` with the original's
+- `pdfminer_rs.pdfminer`: `extract_text`, `extract_pages`, `extract_text_to_fp` with the original's
   signatures. `extract_pages` yields real `pdfminer.layout` objects.
-- `pdf_rs.pdfplumber`: `open`, `PDF`, `Page`: subclasses of pdfplumber's own classes that override
+- `pdfminer_rs.pdfplumber`: `open`, `PDF`, `Page`: subclasses of pdfplumber's own classes that override
   only the compute-heavy members. Display, CLI, repair, annotations and structure are inherited.
-- `pdf_rs.markitdown`: adapter that runs markitdown's PDF converter on the native engine, honouring
+- `pdfminer_rs.markitdown`: adapter that runs markitdown's PDF converter on the native engine, honouring
   its per-page and per-document limits.
 
 pdfminer.six and pdfplumber stay installed as dependencies: they supply the public classes and the

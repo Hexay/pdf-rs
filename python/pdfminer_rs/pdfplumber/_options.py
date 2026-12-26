@@ -7,7 +7,7 @@ from pdfplumber import utils
 from pdfplumber.table import TableSettings
 from pdfplumber.utils.text import WORD_EXTRACTOR_KWARGS, WordExtractor
 
-from pdf_rs import _native
+from pdfminer_rs import _native
 
 
 # Keys of a word; naming one in extra_attrs replaces the word's own value.

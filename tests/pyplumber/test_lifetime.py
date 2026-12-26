@@ -10,7 +10,7 @@ from pdfplumber import utils
 from plumber_samples import GRID, PROSE, RECT, pdf
 from test_pages import DATA, both, fallbacks, same
 
-import pdf_rs.pdfplumber as native
+import pdfminer_rs.pdfplumber as native
 
 LINK = (
     b"/Annots [<< /Type /Annot /Subtype /Link /Rect [20 20 90 40] /Contents (note) /T (title) "

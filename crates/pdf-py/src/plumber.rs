@@ -1,4 +1,4 @@
-//! Bindings for `pdf_rs.pdfplumber` and `pdf_rs.markitdown`.
+//! Bindings for `pdfminer_rs.pdfplumber` and `pdfminer_rs.markitdown`.
 //!
 //! A page's native layout lives in an `ObjectSet`. Text functions take `Chars`, which come either
 //! from an `ObjectSet` or from char dicts the caller may have changed.

@@ -1,4 +1,4 @@
-"""Build the extension and drop it into python/pdf_rs/, without installing anything.
+"""Build the extension and drop it into python/pdfminer_rs/, without installing anything.
 
 Usage: python tools/build_native.py [--release]
 """
@@ -29,7 +29,7 @@ def main() -> None:
         "darwin": (f"lib{name}.dylib", f"{name}.abi3.so"),
     }.get(sys.platform, (f"lib{name}.so", f"{name}.abi3.so"))
     target_dir = Path(env.get("CARGO_TARGET_DIR", ROOT / "target"))
-    destination = ROOT / "python/pdf_rs" / target
+    destination = ROOT / "python/pdfminer_rs" / target
     shutil.copyfile(target_dir / ("release" if release else "debug") / built, destination)
     print(destination)
 
