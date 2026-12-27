@@ -1,8 +1,13 @@
 """Counters behind `pdfminer_rs.pdfminer.stats()`."""
 
+from __future__ import annotations
+
 import threading
 from collections import Counter
-from typing import Any
+
+TYPE_CHECKING = False
+if TYPE_CHECKING:
+    from typing import Any
 
 
 class Stats:

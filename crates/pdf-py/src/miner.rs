@@ -17,10 +17,25 @@ use std::borrow::Cow;
 mod build;
 pub use build::Builder;
 
+/// Stands for `LAParams()` where importing pdfminer for it would dominate the call.
+#[pyclass(frozen)]
+struct DefaultLaparams;
+
+#[pymethods]
+impl DefaultLaparams {
+    #[new]
+    fn new() -> Self {
+        Self
+    }
+}
+
 /// Exactly an `LAParams` with plain numbers and bools; None stays None.
 pub fn laparams_from_py(value: Option<&Bound<'_, PyAny>>) -> PyResult<Option<LaParams>> {
     static CLASS: PyOnceLock<Py<PyAny>> = PyOnceLock::new();
     let Some(value) = value else { return Ok(None) };
+    if value.is_exact_instance_of::<DefaultLaparams>() {
+        return Ok(Some(LaParams::default()));
+    }
     let py = value.py();
     let class = CLASS.get_or_try_init(py, || -> PyResult<_> {
         Ok(py.import("pdfminer.layout")?.getattr("LAParams")?.unbind())
@@ -252,6 +267,7 @@ fn extract_page<'py>(
 }
 
 pub fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add_class::<DefaultLaparams>()?;
     m.add_function(wrap_pyfunction!(check_laparams, m)?)?;
     m.add_function(wrap_pyfunction!(extract_text, m)?)?;
     m.add_function(wrap_pyfunction!(extract_text_pieces, m)?)?;

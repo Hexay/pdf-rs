@@ -43,12 +43,20 @@ with pdfplumber.open("report.pdf") as pdf:
 **markitdown**
 
 ```python
+import pdfminer_rs.markitdown
+
+print(pdfminer_rs.markitdown.convert("report.pdf"))
+```
+
+This starts much faster than `MarkItDown`, because it loads only the PDF part. To speed up PDFs in a
+`MarkItDown` that also handles other formats:
+
+```python
 from markitdown import MarkItDown
 import pdfminer_rs.markitdown
 
 md = MarkItDown()
 pdfminer_rs.markitdown.register(md)
-print(md.convert("report.pdf").markdown)
 ```
 
 ## Benchmarks
@@ -64,7 +72,25 @@ print(md.convert("report.pdf").markdown)
 | markitdown | `convert` | 115.0 s | 1.25 s | 92x |
 
 Total CPU time for seven real documents, from a 15-page paper to NIST SP 800-53, on Linux with
-Python 3.12. Reproduce with `python tools/bench.py FILE...`.
+Python 3.12, without starting Python and importing the library. Reproduce with
+`python tools/bench.py FILE...`.
+
+For a small file, starting up is most of the work. Whole scripts, from launching Python to the
+result, on Windows:
+
+| Document | Task | Original | pdfminer-rs | Speedup |
+|---|---|---:|---:|---:|
+| 4 pages | pdfminer.six text | 0.23 s | 0.04 s | 5.6x |
+| | pdfplumber tables | 0.26 s | 0.21 s | 1.2x |
+| | markitdown | 1.13 s | 0.21 s | 5.4x |
+| 36 pages | pdfminer.six text | 1.08 s | 0.05 s | 20x |
+| | pdfplumber tables | 1.61 s | 0.20 s | 7.9x |
+| | markitdown | 2.36 s | 0.22 s | 11x |
+| 142 pages | pdfminer.six text | 19.1 s | 0.19 s | 99x |
+| | pdfplumber tables | 36.0 s | 0.50 s | 72x |
+| | markitdown | 29.8 s | 0.63 s | 47x |
+
+The markitdown rows use `pdfminer_rs.markitdown.convert`.
 
 ## Accuracy
 

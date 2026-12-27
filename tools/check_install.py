@@ -40,6 +40,10 @@ def markdown(native: bool, data: bytes) -> str:
     return converter.convert_stream(io.BytesIO(data), file_extension=".pdf").markdown
 
 
+def direct(data: bytes) -> str:
+    return pdfminer_rs.markitdown.convert(io.BytesIO(data))
+
+
 def main() -> None:
     package = Path(pdfminer_rs.__file__)
     if package.is_relative_to(ROOT / "python"):
@@ -51,6 +55,7 @@ def main() -> None:
         "xml": (xml(miner, data), xml(high_level, data)),
         "pdfplumber": (plumbed(plumber, data), plumbed(pdfplumber, data)),
         "markitdown": (markdown(True, data), markdown(False, data)),
+        "markitdown.convert": (direct(data), markdown(False, data)),
     }
     for name, (ours, original) in checks.items():
         if not original or repr(ours) != repr(original):

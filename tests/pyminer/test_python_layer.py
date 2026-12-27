@@ -5,7 +5,9 @@ import codecs
 import inspect
 import io
 import itertools
+import os
 import pathlib
+import subprocess
 import sys
 
 import pytest
@@ -53,7 +55,39 @@ def same(name, *args, **kwargs):
 
 @pytest.mark.parametrize("name", ["extract_text", "extract_pages", "extract_text_to_fp"])
 def test_signature(name):
-    assert inspect.signature(getattr(ours, name)) == inspect.signature(getattr(high_level, name))
+    def parameters(module):
+        found = inspect.signature(getattr(module, name)).parameters.values()
+        return [(p.name, p.kind, p.default) for p in found]
+
+    assert parameters(ours) == parameters(high_level)
+
+
+def test_laparams_is_the_original_class():
+    assert ours.LAParams is LAParams
+    with pytest.raises(AttributeError):
+        _ = ours.missing
+
+
+@pytest.mark.parametrize("kind", ["str", "Path", "stream"])
+def test_text_does_not_import_the_original(tmp_path, kind):
+    path = tmp_path / "four.pdf"
+    path.write_bytes(FOUR_PAGES)
+    source = {"str": repr(str(path)), "Path": f"pathlib.Path({str(path)!r})", "stream": f"open({str(path)!r}, 'rb')"}
+    code = f"""
+import pathlib, sys
+from pdfminer_rs.pdfminer import extract_text
+text = extract_text({source[kind]})
+assert not [name for name in sys.modules if name.split(".")[0] == "pdfminer"]
+sys.stdout.buffer.write(text.encode())
+"""
+    env = {**os.environ, "PYTHONPATH": str(pathlib.Path(ours.__file__).parents[2])}
+    run = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True)
+    assert (run.stderr, run.stdout.decode()) == (b"", high_level.extract_text(path))
+
+
+@pytest.mark.parametrize("source", [None, 3, b"bytes.pdf", "missing.pdf", "nul\0.pdf", pathlib.Path("missing.pdf")])
+def test_unusable_sources(source):
+    same("extract_text", source)
 
 
 SELECTIONS = [

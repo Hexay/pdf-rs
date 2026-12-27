@@ -16,6 +16,8 @@ from pdfminer.pdfinterp import PDFPageInterpreter, PDFResourceManager
 from pdfminer.pdfpage import PDFPage
 from pdfminer.pdfparser import PDFParser
 
+from pdfminer_rs.pdfminer._session import original_laparams
+
 
 class NativeUnsupported(Exception):
     pass
@@ -52,6 +54,7 @@ class FakeNative:
         return doc
 
     def check_laparams(self, laparams: Any) -> None:
+        laparams = original_laparams(laparams)
         if laparams is not None and type(laparams).__name__ != "LAParams":
             raise NativeUnsupported("LAParams subclass")
 
@@ -70,7 +73,8 @@ class FakeNative:
         for i, pageno in enumerate(pages):
             out = Recorder()
             try:
-                device = TextConverter(PDFResourceManager(), out, laparams=laparams)
+                params = original_laparams(laparams)
+                device = TextConverter(PDFResourceManager(), out, laparams=params)
                 self._run(doc, pageno, device, rotation)
             except NativeUnsupported as e:
                 return done, (i, str(e))

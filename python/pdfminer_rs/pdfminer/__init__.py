@@ -4,23 +4,31 @@ Same signatures, results and exceptions as pdfminer.six. Whatever the native eng
 reproduce exactly is done by the original library; `stats()` tells how often and why.
 """
 
-from collections.abc import Container, Iterator
-from typing import Any, BinaryIO
+from __future__ import annotations
 
-from pdfminer import high_level
-from pdfminer.layout import LAParams, LTPage
-from pdfminer.utils import AnyIO, FileOrName, open_filename
+import io
+import sys
+from contextlib import nullcontext
 
-from pdfminer_rs.pdfminer._output import write_native
 from pdfminer_rs.pdfminer._session import (
+    DEFAULT_LAPARAMS,
     Declined,
     Session,
     check_arguments,
     finish,
+    original_laparams,
     release_finished,
     selected,
 )
 from pdfminer_rs.pdfminer._stats import STATS
+
+TYPE_CHECKING = False
+if TYPE_CHECKING:
+    from collections.abc import Container, Iterator
+    from typing import Any, BinaryIO
+
+    from pdfminer.layout import LAParams, LTPage
+    from pdfminer.utils import AnyIO, FileOrName
 
 __all__ = [
     "LAParams",
@@ -30,6 +38,28 @@ __all__ = [
     "reset_stats",
     "stats",
 ]
+
+
+def __getattr__(name: str) -> Any:
+    if name != "LAParams":
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    from pdfminer.layout import LAParams
+
+    return LAParams
+
+
+def _open_filename(pdf_file: Any) -> Any:
+    """`pdfminer.utils.open_filename`, which is imported only to report a wrong type."""
+    pathlib = sys.modules.get("pathlib")
+    if pathlib and isinstance(pdf_file, pathlib.PurePath):
+        pdf_file = str(pdf_file)
+    if isinstance(pdf_file, str):
+        return open(pdf_file, "rb")
+    if isinstance(pdf_file, io.IOBase):
+        return nullcontext(pdf_file)
+    from pdfminer.utils import open_filename
+
+    return open_filename(pdf_file, "rb")
 
 
 def stats() -> dict[str, Any]:
@@ -73,6 +103,8 @@ def extract_text_to_fp(
     **kwargs: Any,
 ) -> None:
     """See `pdfminer.high_level.extract_text_to_fp`."""
+    from pdfminer_rs.pdfminer._output import write_native
+
     args = (
         inf,
         outfp,
@@ -91,6 +123,8 @@ def extract_text_to_fp(
         disable_caching,
     )
     if not write_native(*args):
+        from pdfminer import high_level
+
         high_level.extract_text_to_fp(*args, **kwargs)
 
 
@@ -105,14 +139,17 @@ def extract_text(
 ) -> str:
     """See `pdfminer.high_level.extract_text`."""
     if laparams is None:
-        laparams = LAParams()
+        laparams = DEFAULT_LAPARAMS
 
-    with open_filename(pdf_file, "rb") as fp:
+    with _open_filename(pdf_file) as fp:
         session = _open(fp, password, page_numbers, maxpages, caching, laparams)
         if session is None:
             finish(None)
+            from pdfminer import high_level
+
+            params = original_laparams(laparams)
             return high_level.extract_text(
-                fp, password, page_numbers, maxpages, caching, codec, laparams
+                fp, password, page_numbers, maxpages, caching, codec, params
             )
         try:
             pagenos = list(selected(session.doc.page_count, page_numbers, maxpages))
@@ -131,12 +168,14 @@ def extract_pages(
 ) -> Iterator[LTPage]:
     """See `pdfminer.high_level.extract_pages`."""
     if laparams is None:
-        laparams = LAParams()
+        laparams = original_laparams(DEFAULT_LAPARAMS)
 
-    with open_filename(pdf_file, "rb") as fp:
+    with _open_filename(pdf_file) as fp:
         session = _open(fp, password, page_numbers, maxpages, caching, laparams)
         if session is None:
             finish(None)
+            from pdfminer import high_level
+
             yield from high_level.extract_pages(
                 fp, password, page_numbers, maxpages, caching, laparams
             )

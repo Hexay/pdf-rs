@@ -1,21 +1,35 @@
-"""One call's native document, with the original library standing in page by page."""
+"""One call's native document, with the original library standing in page by page.
+
+The original is imported only when it is needed: that takes longer than reading a small file.
+"""
+
+from __future__ import annotations
 
 import io
-import logging
 import weakref
 from collections import deque
-from collections.abc import Container, Iterator
-from typing import Any
-
-from pdfminer.converter import PDFPageAggregator, TextConverter
-from pdfminer.layout import LAParams, LTPage
-from pdfminer.pdfdocument import PDFDocument
-from pdfminer.pdfinterp import PDFPageInterpreter, PDFResourceManager
-from pdfminer.pdfpage import PDFPage
-from pdfminer.pdfparser import PDFParser
 
 from pdfminer_rs import _native
 from pdfminer_rs.pdfminer._stats import STATS
+
+TYPE_CHECKING = False
+if TYPE_CHECKING:
+    from collections.abc import Container, Iterator
+    from typing import Any
+
+    from pdfminer.layout import LTPage
+    from pdfminer.pdfinterp import PDFResourceManager
+    from pdfminer.pdfpage import PDFPage
+
+DEFAULT_LAPARAMS = _native.DefaultLaparams()
+
+
+def original_laparams(laparams: Any) -> Any:
+    if laparams is not DEFAULT_LAPARAMS:
+        return laparams
+    from pdfminer.layout import LAParams
+
+    return LAParams()
 
 
 class Declined(Exception):
@@ -94,6 +108,8 @@ class Session:
     def announce(self) -> None:
         """The one log message of `PDFPage.get_pages`. Call once, when no full rerun can follow."""
         if not self.doc.is_extractable:
+            import logging
+
             logging.getLogger("pdfminer.pdfpage").warning(
                 f"The PDF {self.fp!r} contains a metadata field "
                 "indicating that it should not allow "
@@ -112,6 +128,11 @@ class Session:
         STATS.add(fallback_pages=1)
 
     def _run_original(self, pageno: int, device: Any, rotation: int = 0) -> None:
+        from pdfminer.pdfdocument import PDFDocument
+        from pdfminer.pdfinterp import PDFPageInterpreter
+        from pdfminer.pdfpage import PDFPage
+        from pdfminer.pdfparser import PDFParser
+
         if self._pages is None:
             doc = PDFDocument(PDFParser(self.fp), password=self.password, caching=self.caching)
             self._pages = enumerate(PDFPage.create_pages(doc))
@@ -125,10 +146,12 @@ class Session:
     @property
     def rsrcmgr(self) -> PDFResourceManager:
         if self._rsrcmgr is None:
+            from pdfminer.pdfinterp import PDFResourceManager
+
             self._rsrcmgr = PDFResourceManager(caching=self.caching)
         return self._rsrcmgr
 
-    def text(self, pagenos: list[int], laparams: LAParams | None, rotation: int = 0) -> str:
+    def text(self, pagenos: list[int], laparams: Any, rotation: int = 0) -> str:
         out: list[str] = []
         while pagenos:
             text, failure = _native.extract_text(self.doc, pagenos, laparams, rotation)
@@ -137,16 +160,17 @@ class Session:
             STATS.add(native_pages=done)
             if failure is not None:
                 self._decline_page(failure[1])
+                from pdfminer.converter import TextConverter
+
                 with io.StringIO() as page_out:
-                    device = TextConverter(self.rsrcmgr, page_out, laparams=laparams)
+                    params = original_laparams(laparams)
+                    device = TextConverter(self.rsrcmgr, page_out, laparams=params)
                     self._run_original(pagenos[done], device, rotation)
                     out.append(page_out.getvalue())
             pagenos = pagenos[done + 1 :]
         return "".join(out)
 
-    def text_pieces(
-        self, pagenos: list[int], laparams: LAParams | None, rotation: int
-    ) -> list[str]:
+    def text_pieces(self, pagenos: list[int], laparams: Any, rotation: int) -> list[str]:
         """One string per `write` call of the original."""
         pieces, failure = _native.extract_text_pieces(self.doc, pagenos, laparams, rotation)
         if failure is not None:
@@ -162,7 +186,7 @@ class Session:
         STATS.add(native_pages=len(pagenos))
         return text
 
-    def layout(self, pageno: int, pageid: int, laparams: LAParams | None) -> LTPage:
+    def layout(self, pageno: int, pageid: int, laparams: Any) -> LTPage:
         try:
             page = _native.extract_page(self.doc, pageno, pageid, laparams)
         except _native.NativeUnsupported as e:
@@ -171,6 +195,8 @@ class Session:
             STATS.add(native_pages=1)
             return page
         self._decline_page(reason)
+        from pdfminer.converter import PDFPageAggregator
+
         device = PDFPageAggregator(self.rsrcmgr, pageno=pageid, laparams=laparams)
         self._run_original(pageno, device)
         return device.get_result()
