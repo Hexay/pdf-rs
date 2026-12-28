@@ -5,7 +5,7 @@ the page's text is used, although the native engine renders each page only once.
 """
 
 import io
-from collections.abc import Callable, Iterator
+from collections.abc import Iterator
 from contextlib import contextmanager
 from functools import cache
 from types import ModuleType
@@ -15,38 +15,10 @@ from pdfminer.layout import LAParams
 from pdfminer.pdfinterp import PDFPageInterpreter, PDFResourceManager
 
 from pdfminer_rs import _native
+from pdfminer_rs.markitdown._budget import charge, render
 from pdfminer_rs.pdfplumber import PDF, Page
 from pdfminer_rs.pdfplumber._engine import DECLINES, STATS, reason
 from pdfminer_rs.pdfplumber._lazy import LazyPdf
-
-_CHAR_LIMIT = "char limit"
-
-
-def _render(budget: Any, render: Callable[[int], _native.ObjectSet]) -> _native.ObjectSet:
-    """`render(max_chars)`, charged to the budget like a pass of `_BoundedCharacters`."""
-    per_page = budget.limits.max_chars_per_page
-    total = budget.limits.max_total_chars - budget.characters
-    try:
-        native = render(min(per_page, total))
-    except _native.NativeUnsupported as e:
-        if str(e) == _CHAR_LIMIT:
-            _exceed(budget, per_page <= total)
-        raise
-    budget.characters += native.char_count
-    return native
-
-
-def _exceed(budget: Any, per_page: bool) -> None:
-    scope = "per-page" if per_page else "total"
-    budget.fail(f"PDF {scope} character limit exceeded")
-
-
-def _charge(budget: Any, chars: int) -> None:
-    per_page = budget.limits.max_chars_per_page
-    total = budget.limits.max_total_chars - budget.characters
-    if chars > min(per_page, total):
-        _exceed(budget, per_page <= total)
-    budget.characters += chars
 
 
 class _ChargedPage(Page):
@@ -55,7 +27,7 @@ class _ChargedPage(Page):
     def _native_layout(self, normalize: Any, max_chars: int | None = None) -> _native.ObjectSet:
         layout = super()._native_layout
         budget = self.pdf._session.limits.pdf_budget()
-        return _render(budget, lambda limit: layout(normalize, limit))
+        return render(budget, lambda limit: layout(normalize, limit))
 
     def extract_text(self, **kwargs: Any) -> str:
         """Only called for pages without a form, whose text the prose pass may need."""
@@ -127,11 +99,11 @@ class Session:
         budget = self.limits.pdf_budget()
         known = self._texts.get(index)
         if known is not None:
-            _charge(budget, known[0])
+            charge(budget, known[0])
             return known[1]
         geometry = (0, 0, 0, 0)
         try:
-            native = _render(
+            native = render(
                 budget,
                 lambda limit: _native.plumber_layout(
                     lazy.native, index, index + 1, None, geometry, None, limit

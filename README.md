@@ -82,15 +82,16 @@ result, on Windows:
 |---|---|---:|---:|---:|
 | 4 pages | pdfminer.six text | 0.23 s | 0.04 s | 5.6x |
 | | pdfplumber tables | 0.26 s | 0.21 s | 1.2x |
-| | markitdown | 1.13 s | 0.21 s | 5.4x |
+| | markitdown | 1.12 s | 0.08 s | 14x |
 | 36 pages | pdfminer.six text | 1.08 s | 0.05 s | 20x |
 | | pdfplumber tables | 1.61 s | 0.20 s | 7.9x |
-| | markitdown | 2.36 s | 0.22 s | 11x |
+| | markitdown | 2.52 s | 0.11 s | 24x |
 | 142 pages | pdfminer.six text | 19.1 s | 0.19 s | 99x |
 | | pdfplumber tables | 36.0 s | 0.50 s | 72x |
-| | markitdown | 29.8 s | 0.63 s | 47x |
+| | markitdown | 35.0 s | 0.52 s | 68x |
 
-The markitdown rows use `pdfminer_rs.markitdown.convert`.
+The markitdown rows use `pdfminer_rs.markitdown.convert`. Reproduce with
+`python tools/bench_scripts.py FILE...`.
 
 ## Accuracy
 

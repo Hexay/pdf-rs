@@ -4,10 +4,12 @@
 //! from an `ObjectSet` or from char dicts the caller may have changed.
 use crate::doc::{NativeDocument, run};
 use crate::miner::laparams_from_py;
-use crate::objects::{dict_to_py, num_from_py, obj_to_py};
+use crate::objects::{NativeUnsupported, dict_to_py, num_from_py, obj_to_py};
+use pdf_core::object::Obj;
 use pdf_layout::aggregator::{Options, layout_page};
 use pdf_layout::{analysis, convert};
 use pdf_plumber::chars::PageGeometry;
+use pyo3::IntoPyObjectExt;
 use pyo3::prelude::*;
 use pyo3::types::{PyBytes, PyDict, PyList};
 
@@ -80,18 +82,67 @@ fn plumber_layout(
     Ok(set)
 }
 
+const PAGE_BOXES: [&str; 6] = ["Rotate", "MediaBox", "CropBox", "TrimBox", "BleedBox", "ArtBox"];
+
 /// The page attributes `Page.__init__` reads, unresolved as in `PDFPage.attrs`.
 #[pyfunction]
 fn page_boxes<'py>(doc: &Bound<'py, NativeDocument>, index: usize) -> PyResult<Bound<'py, PyDict>> {
     let py = doc.py();
     let page = doc.get().page(index)?;
     let out = PyDict::new(py);
-    for key in ["Rotate", "MediaBox", "CropBox", "TrimBox", "BleedBox", "ArtBox"] {
+    for key in PAGE_BOXES {
         if let Some(value) = page.attrs.get(key) {
             out.set_item(key, obj_to_py(py, value, doc)?)?;
         }
     }
     Ok(out)
+}
+
+/// A number or a list of numbers, without the import of pdfminer that `obj_to_py` needs.
+fn numbers_to_py<'py>(py: Python<'py>, value: &Obj) -> PyResult<Bound<'py, PyAny>> {
+    match value {
+        Obj::Int(n) => n.into_bound_py_any(py),
+        Obj::Real(n) => n.into_bound_py_any(py),
+        Obj::Array(items) => {
+            let items: PyResult<Vec<_>> = items.iter().map(|v| numbers_to_py(py, v)).collect();
+            items?.into_bound_py_any(py)
+        }
+        _ => Err(NativeUnsupported::new_err("page attribute")),
+    }
+}
+
+/// `page_boxes` with every reference resolved, if all of it is numbers.
+#[pyfunction]
+fn resolved_boxes<'py>(
+    doc: &Bound<'py, NativeDocument>,
+    index: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let py = doc.py();
+    let this = doc.get();
+    let page = this.page(index)?;
+    let out = PyDict::new(py);
+    for key in PAGE_BOXES {
+        if let Some(value) = page.attrs.get(key) {
+            let value = run(py, || this.doc.resolve_all(value))?;
+            out.set_item(key, numbers_to_py(py, &value)?)?;
+        }
+    }
+    Ok(out)
+}
+
+/// Whether the metadata holds nothing but scalars, which pdfplumber decodes without fail.
+#[pyfunction]
+fn plain_info(doc: &Bound<'_, NativeDocument>) -> PyResult<bool> {
+    let document = &doc.get().doc;
+    run(doc.py(), || {
+        for (_, value) in document.info.iter().flat_map(|info| &info.entries) {
+            match document.resolve1(value)? {
+                Obj::Array(_) | Obj::Dict(_) | Obj::Stream(_) | Obj::Ref(_) => return Ok(false),
+                _ => {}
+            }
+        }
+        Ok(true)
+    })
 }
 
 /// `PDFPage.annots`
@@ -136,6 +187,8 @@ pub fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<ObjectSet>()?;
     m.add_function(wrap_pyfunction!(plumber_layout, m)?)?;
     m.add_function(wrap_pyfunction!(page_boxes, m)?)?;
+    m.add_function(wrap_pyfunction!(resolved_boxes, m)?)?;
+    m.add_function(wrap_pyfunction!(plain_info, m)?)?;
     m.add_function(wrap_pyfunction!(page_annots, m)?)?;
     m.add_function(wrap_pyfunction!(document_info, m)?)?;
     m.add_function(wrap_pyfunction!(document_bytes, m)?)?;

@@ -11,7 +11,10 @@ import sys
 from importlib import import_module
 from importlib.machinery import ModuleSpec
 from importlib.util import find_spec, module_from_spec
+from types import ModuleType
 from typing import Any, BinaryIO
+
+from pdfminer_rs.markitdown import _light
 
 _ALIAS = "pdfminer_rs.markitdown._pdf_only"
 
@@ -34,17 +37,32 @@ def _package() -> str:
 
 
 def _convert_pdf(stream: BinaryIO) -> str:
-    from pdfminer_rs.markitdown._native_convert import native_convert
-
     package = _package()
     limits = import_module(f"{package}._pdf_limits")
+    info = import_module(f"{package}._stream_info").StreamInfo(extension=".pdf")
+    if package == _ALIAS and _light.usable():
+        start = stream.tell()
+        try:
+            with limits.pdf_context():
+                return _light.convert_pdf(package, limits, stream, info)
+        except Exception:
+            stream.seek(start)
+    return _convert_with_libraries(package, limits, stream, info)
+
+
+def _convert_with_libraries(package: str, limits: ModuleType, stream: BinaryIO, info: Any) -> str:
+    from pdfminer_rs.markitdown._native_convert import native_convert
+
     helpers = import_module(f"{package}.converter_utils._pdf")
     converter = import_module(f"{package}.converters._pdf_converter").PdfConverter
-    info = import_module(f"{package}._stream_info").StreamInfo(extension=".pdf")
     with limits.pdf_context():
         convert = native_convert(converter._convert_pdf, helpers, limits)
         text: str = convert(converter(), stream, info).markdown
-    # As at the end of MarkItDown._convert_with_context.
+    return text
+
+
+def _tidy(text: str) -> str:
+    """The end of MarkItDown._convert_with_context."""
     text = "\n".join(line.rstrip() for line in re.split(r"\r?\n", text))
     return re.sub(r"\n{3,}", "\n\n", text)
 
@@ -59,7 +77,7 @@ def convert_stream(stream: Any) -> str | None:
         if stream.read(5) != b"%PDF-":
             return None
         stream.seek(start)
-        return _convert_pdf(stream)
+        return _tidy(_convert_pdf(stream))
     except Exception:
         return None
     finally:
