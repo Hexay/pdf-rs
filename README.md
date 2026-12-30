@@ -1,5 +1,10 @@
 # pdfminer-rs
 
+[![PyPI](https://img.shields.io/pypi/v/pdfminer-rs)](https://pypi.org/project/pdfminer-rs/)
+[![Python versions](https://img.shields.io/pypi/pyversions/pdfminer-rs)](https://pypi.org/project/pdfminer-rs/)
+[![CI](https://github.com/Hexay/pdfminer-rs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Hexay/pdfminer-rs/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/pypi/l/pdfminer-rs)](https://github.com/Hexay/pdfminer-rs/blob/main/LICENSE)
+
 Fast, drop-in replacements for the slow parts of [pdfminer.six](https://github.com/pdfminer/pdfminer.six)
 and [pdfplumber](https://github.com/jsvine/pdfplumber), written in Rust, with an adapter for
 [markitdown](https://github.com/microsoft/markitdown).
@@ -13,13 +18,16 @@ Same API, same output, 21 to 154 times less CPU time.
 
 ## Install
 
-```sh
-pip install "pdfminer-rs[plumber,markitdown]"
-```
+From [PyPI](https://pypi.org/project/pdfminer-rs/), with the extras you need:
 
-Leave out the extras you don't need. Requires Python 3.11 or later. There are wheels for Linux and
-macOS (x86-64 and ARM) and Windows (x86-64); anywhere else, pip builds it with a
-[Rust toolchain](https://rustup.rs).
+| To replace | Install |
+|---|---|
+| pdfminer.six | `pip install pdfminer-rs` |
+| pdfplumber | `pip install "pdfminer-rs[plumber]"` |
+| markitdown's PDF converter | `pip install "pdfminer-rs[markitdown]"` |
+
+Requires Python 3.11 or later. There are wheels for Linux and macOS (x86-64 and ARM) and Windows
+(x86-64); anywhere else, pip builds it with a [Rust toolchain](https://rustup.rs).
 
 ## Usage
 
